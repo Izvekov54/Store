@@ -1,4 +1,5 @@
 from django.urls import path
+from django.contrib import admin
 from Store.views import (
     GameListView,
     GameDetailView,
@@ -9,6 +10,7 @@ from Store.views import (
 )
 
 urlpatterns = [
+    path('admin/', admin.site.urls),
     path(
         '',
         GameListView.as_view(),

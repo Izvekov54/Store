@@ -4,8 +4,6 @@ from django.contrib.auth.models import User
 class Genre(models.Model):
     name = models.CharField(max_length=100)
 
-    def __str__(self):
-        return self.name
 
 
 class Game(models.Model):
@@ -15,8 +13,6 @@ class Game(models.Model):
     genre = models.ForeignKey(Genre, on_delete=models.CASCADE)
     image = models.ImageField(upload_to='games/', null=True, blank=True)
 
-    def __str__(self):
-        return self.title
     
 class Cart(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
